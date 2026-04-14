@@ -1,0 +1,158 @@
+/* Reset e Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: grid;
+    grid-template-areas: 
+        "cabeca cabeca" 
+        "braco corpo" 
+        "peh peh";
+    grid-template-rows: 80px auto 100px;
+    grid-template-columns: 220px 1fr;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+/* Header Estilizado */
+header {
+    grid-area: cabeca;
+    background-color: #1a237e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+header .logo { font-size: 1.5rem; font-weight: bold; }
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+
+header nav a:hover { color: #81d4fa; }
+
+.carrinho-container { background: #ff5722; padding: 5px 15px; border-radius: 20px; cursor: pointer; }
+
+/* Menu Lateral (Marcas) */
+aside {
+    grid-area: braco;
+    background-color: #fff;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+
+aside h3 { margin-bottom: 15px; color: #1a237e; border-bottom: 2px solid #1a237e; display: inline-block; }
+
+aside ul { list-style: none; }
+
+aside ul li { margin-bottom: 10px; }
+
+aside ul li a {
+    text-decoration: none;
+    color: #555;
+    transition: 0.2s;
+}
+
+aside ul li a:hover { color: #1a237e; padding-left: 5px; }
+
+/* Conteúdo Principal */
+main {
+    grid-area: corpo;
+    padding: 20px;
+}
+
+.sobre-secao {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.mae {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Cards de Produto */
+.card { 
+    background-color: white;
+    width: 280px;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.cityboy {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; /* Garante que a imagem não distorça */
+    margin-bottom: 15px;
+}
+
+.descricao { font-weight: bold; margin-bottom: 10px; min-height: 40px; }
+
+.preco { color: #2e7d32; font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; }
+
+.btn-compra { 
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-compra:hover { background-color: #ff5722; }
+
+/* Rodapé */
+footer {
+    grid-area: peh;
+    background-color: #1a237e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+    body {
+        grid-template-areas: "cabeca" "braco" "corpo" "peh";
+        grid-template-columns: 1fr;
+        grid-template-rows: 80px auto auto 80px;
+    }
+    aside { border-right: none; border-bottom: 1px solid #ddd; text-align: center; }
+}
+
+@media (max-width: 450px) {
+    aside { display: none; }
+    header { padding: 0 10px; font-size: 0.8rem; }
+}
